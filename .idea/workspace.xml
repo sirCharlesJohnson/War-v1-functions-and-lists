@@ -4,13 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1d9477c-f7ec-4219-99f8-bc5eb9d7241c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/WarCardGame.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+    <list default="true" id="d1d9477c-f7ec-4219-99f8-bc5eb9d7241c" name="Changes" comment="Add War card game (v1) using functions and lists&#10;&#10;- Build and shuffle a 52-card deck&#10;- Deal cards and compare values with a rank dictionary&#10;- Keep score, press Enter to flip, announce the overall winner">
+      <change afterPath="$PROJECT_DIR$/war_classes.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,6 +26,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "sirCharlesJohnson"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/sirCharlesJohnson/War-v1-functions-and-lists.git",
+    "accountId": "26681569-3dca-4b57-b60d-707bce503a6c"
+  }
+}]]></component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
@@ -37,60 +45,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000000000004827" />
-      <entry key="S2" value="1.0014822453863657" />
-      <entry key="S5" value="1.0739076865543997" />
-      <entry key="S10" value="1.2791552530396149" />
-      <entry key="S30" value="1.842567142659871" />
-      <entry key="S60" value="2.246219853255216" />
-      <entry key="M2" value="2.561557519292852" />
-      <entry key="M5" value="2.8620870490263774" />
-      <entry key="M10" value="4.0316567868285915" />
-      <entry key="M15" value="6.730242413114307" />
-      <entry key="M30" value="19.43415030449209" />
-      <entry key="H1" value="48.093881233509286" />
-      <entry key="H2" value="93.71958979139072" />
-      <entry key="H4" value="143.0702507060875" />
-      <entry key="D1" value="251.03610917669198" />
-      <entry key="W1" value="299.62625711302184" />
+      <entry key="MS500" value="1.000144965779642" />
+      <entry key="S2" value="1.110395798864105" />
+      <entry key="S5" value="1.489661776478534" />
+      <entry key="S10" value="2.0294566455880862" />
+      <entry key="S30" value="3.078481247669363" />
+      <entry key="S60" value="3.9263506484930946" />
+      <entry key="M2" value="5.542697218182614" />
+      <entry key="M5" value="10.787891264474867" />
+      <entry key="M10" value="17.43989591524053" />
+      <entry key="M15" value="21.746188208502296" />
+      <entry key="M30" value="30.446423262980716" />
+      <entry key="H1" value="48.39914498587398" />
+      <entry key="H2" value="89.76037055224464" />
+      <entry key="H4" value="155.0047001400925" />
+      <entry key="D1" value="321.05748514631495" />
+      <entry key="W1" value="392.78266359438555" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="1.9845781265945062E-142" />
-      <entry key="S60" value="2.7185478063395844E-71" />
-      <entry key="M2" value="1.0316855910730545E-35" />
-      <entry key="M5" value="2.3371613689456747E-14" />
-      <entry key="M10" value="3.176908660801891E-7" />
-      <entry key="M15" value="7.742743182449098E-5" />
-      <entry key="M30" value="0.019315175344878532" />
-      <entry key="H1" value="0.3090139928134456" />
-      <entry key="H2" value="1.2413403531835554" />
-      <entry key="H4" value="2.5062980319054127" />
-      <entry key="D1" value="4.954562356991784" />
-      <entry key="W1" value="5.824216812964982" />
+      <entry key="MS500" value="2.9252750407929513E-298" />
+      <entry key="S2" value="4.1356299939303E-75" />
+      <entry key="S5" value="1.7644797175348735E-30" />
+      <entry key="S10" value="1.328337200237527E-15" />
+      <entry key="S30" value="1.0992659566193065E-5" />
+      <entry key="S60" value="0.0033155179936464017" />
+      <entry key="M2" value="0.0575805348502982" />
+      <entry key="M5" value="0.31923483664318214" />
+      <entry key="M10" value="0.5650087049271079" />
+      <entry key="M15" value="0.6834447780231578" />
+      <entry key="M30" value="0.8268726181182412" />
+      <entry key="H1" value="0.9378325479554537" />
+      <entry key="H2" value="1.3311715686664374" />
+      <entry key="H4" value="2.3588574268806997" />
+      <entry key="D1" value="5.4828457185959065" />
+      <entry key="W1" value="6.741721026412401" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9592641193252643" />
-      <entry key="MS500" value="0.9917167307430803" />
-      <entry key="S2" value="0.9994018853452287" />
-      <entry key="S5" value="1.073014799065331" />
-      <entry key="S10" value="1.278622865498707" />
-      <entry key="S30" value="1.8423072253253419" />
-      <entry key="S60" value="2.24605906365664" />
-      <entry key="M2" value="2.5614648974185603" />
-      <entry key="M5" value="2.8619915984147375" />
-      <entry key="M10" value="4.030484121201473" />
-      <entry key="M15" value="6.726929192989113" />
-      <entry key="M30" value="19.444119432369607" />
-      <entry key="H1" value="48.388411971838806" />
-      <entry key="H2" value="94.94532447095399" />
-      <entry key="H4" value="145.56411671732462" />
-      <entry key="D1" value="255.98697289386362" />
-      <entry key="W1" value="305.44984574504826" />
+      <entry key="MS100" value="6.202193246561233E-17" />
+      <entry key="MS500" value="6.061303783574658E-4" />
+      <entry key="S2" value="0.2306696446550408" />
+      <entry key="S5" value="0.8868890355334414" />
+      <entry key="S10" value="1.6181067513264213" />
+      <entry key="S30" value="2.8771052746001233" />
+      <entry key="S60" value="3.7958853711754355" />
+      <entry key="M2" value="5.501527692216379" />
+      <entry key="M5" value="11.03607080454401" />
+      <entry key="M10" value="17.953108066466665" />
+      <entry key="M15" value="22.38861027030625" />
+      <entry key="M30" value="31.24658694950945" />
+      <entry key="H1" value="49.317542673411246" />
+      <entry key="H2" value="91.07472708215934" />
+      <entry key="H4" value="157.34937049473155" />
+      <entry key="D1" value="326.53550305842924" />
+      <entry key="W1" value="399.52354649077006" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
@@ -106,8 +114,11 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.main.executor": "Run",
+    "Python.pet.executor": "Run",
+    "Python.war_classes.executor": "Run",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
@@ -137,9 +148,22 @@
       <option name="presentableId" value="Default" />
       <updated>1796742234815</updated>
     </task>
+    <task id="LOCAL-00001" summary="Add War card game (v1) using functions and lists&#10;&#10;- Build and shuffle a 52-card deck&#10;- Deal cards and compare values with a rank dictionary&#10;- Keep score, press Enter to flip, announce the overall winner">
+      <option name="closed" value="true" />
+      <created>1796831180921</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796831180921</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Add War card game (v1) using functions and lists&#10;&#10;- Build and shuffle a 52-card deck&#10;- Deal cards and compare values with a rank dictionary&#10;- Keep score, press Enter to flip, announce the overall winner" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add War card game (v1) using functions and lists&#10;&#10;- Build and shuffle a 52-card deck&#10;- Deal cards and compare values with a rank dictionary&#10;- Keep score, press Enter to flip, announce the overall winner" />
   </component>
 </project>
