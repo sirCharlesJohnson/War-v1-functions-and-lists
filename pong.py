@@ -1,4 +1,5 @@
 import pygame
+import random
 
 pygame.init()
 
@@ -22,8 +23,25 @@ left_paddle = pygame.Rect(30, HEIGHT // 2 - paddle_height // 2, paddle_width, pa
 # Right paddle setup
 right_paddle = pygame.Rect(WIDTH - 30 - paddle_width, HEIGHT // 2 - paddle_height // 2, paddle_width, paddle_height)
 
+left_score = 0
+right_score = 0
+font = pygame.font.Font(None, 74)  # create once, before the loop
+
+
+def reset_ball(direction):
+    return WIDTH // 2, HEIGHT // 2, 4 * direction, random.choice([-3, 3])
+
+
 running = True
 while running:
+
+    if ball_x + ball_radius < 0:
+        right_score += 1
+        ball_x, ball_y, ball_dx, ball_dy = reset_ball(-1)
+    elif ball_x - ball_radius > WIDTH:
+        left_score += 1
+        ball_x, ball_y, ball_dx, ball_dy = reset_ball(1)
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
@@ -64,7 +82,11 @@ while running:
         ball_dx *= -1
 
     # 3. Clear screen, then draw ball
+    left_text = font.render(str(left_score), True, (255, 255, 255))
+    right_text = font.render(str(right_score), True, (255, 255, 255))
     screen.fill((0, 0, 0))
+    screen.blit(left_text, (WIDTH // 4, 20))
+    screen.blit(right_text, (WIDTH * 3 // 4, 20))
     pygame.draw.circle(screen, (255, 0, 0), (ball_x, ball_y), ball_radius)
     pygame.draw.rect(screen, (255, 255, 255), left_paddle)
     pygame.draw.rect(screen, (255, 255, 255), right_paddle)
