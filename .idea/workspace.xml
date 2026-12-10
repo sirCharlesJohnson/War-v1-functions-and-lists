@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1d9477c-f7ec-4219-99f8-bc5eb9d7241c" name="Changes" comment="Add War card game (v1) using functions and lists&#10;&#10;- Build and shuffle a 52-card deck&#10;- Deal cards and compare values with a rank dictionary&#10;- Keep score, press Enter to flip, announce the overall winner">
-      <change afterPath="$PROJECT_DIR$/war_classes.py" afterDir="false" />
+    <list default="true" id="d1d9477c-f7ec-4219-99f8-bc5eb9d7241c" name="Changes" comment="Refactor War game to use Card and Deck classes">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pong.py" beforeDir="false" afterPath="$PROJECT_DIR$/pong.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,60 +45,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000144965779642" />
-      <entry key="S2" value="1.110395798864105" />
-      <entry key="S5" value="1.489661776478534" />
-      <entry key="S10" value="2.0294566455880862" />
-      <entry key="S30" value="3.078481247669363" />
-      <entry key="S60" value="3.9263506484930946" />
-      <entry key="M2" value="5.542697218182614" />
-      <entry key="M5" value="10.787891264474867" />
-      <entry key="M10" value="17.43989591524053" />
-      <entry key="M15" value="21.746188208502296" />
-      <entry key="M30" value="30.446423262980716" />
-      <entry key="H1" value="48.39914498587398" />
-      <entry key="H2" value="89.76037055224464" />
-      <entry key="H4" value="155.0047001400925" />
-      <entry key="D1" value="321.05748514631495" />
-      <entry key="W1" value="392.78266359438555" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000183553537" />
+      <entry key="S30" value="1.0066316676505864" />
+      <entry key="S60" value="1.1628246948786485" />
+      <entry key="M2" value="1.8102778940763518" />
+      <entry key="M5" value="3.3784378409158284" />
+      <entry key="M10" value="5.803883760400489" />
+      <entry key="M15" value="8.532882306848428" />
+      <entry key="M30" value="16.015058939820094" />
+      <entry key="H1" value="25.346142046521404" />
+      <entry key="H2" value="34.01313342142373" />
+      <entry key="H4" value="52.78710648362792" />
+      <entry key="D1" value="331.842549853825" />
+      <entry key="W1" value="567.6597080216845" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="2.9252750407929513E-298" />
-      <entry key="S2" value="4.1356299939303E-75" />
-      <entry key="S5" value="1.7644797175348735E-30" />
-      <entry key="S10" value="1.328337200237527E-15" />
-      <entry key="S30" value="1.0992659566193065E-5" />
-      <entry key="S60" value="0.0033155179936464017" />
-      <entry key="M2" value="0.0575805348502982" />
-      <entry key="M5" value="0.31923483664318214" />
-      <entry key="M10" value="0.5650087049271079" />
-      <entry key="M15" value="0.6834447780231578" />
-      <entry key="M30" value="0.8268726181182412" />
-      <entry key="H1" value="0.9378325479554537" />
-      <entry key="H2" value="1.3311715686664374" />
-      <entry key="H4" value="2.3588574268806997" />
-      <entry key="D1" value="5.4828457185959065" />
-      <entry key="W1" value="6.741721026412401" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="8.025736E-318" />
+      <entry key="S5" value="1.451423013752707E-127" />
+      <entry key="S10" value="3.8097546033212E-64" />
+      <entry key="S30" value="7.249348877439606E-22" />
+      <entry key="S60" value="2.6924614904285268E-11" />
+      <entry key="M2" value="5.188894779271121E-6" />
+      <entry key="M5" value="0.007711371002810301" />
+      <entry key="M10" value="0.09445834876190078" />
+      <entry key="M15" value="0.2529336875680292" />
+      <entry key="M30" value="0.948546727990561" />
+      <entry key="H1" value="2.239044544665474" />
+      <entry key="H2" value="3.630104908055745" />
+      <entry key="H4" value="4.965366644987603" />
+      <entry key="D1" value="11.395117957682032" />
+      <entry key="W1" value="15.931357528628885" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="6.202193246561233E-17" />
-      <entry key="MS500" value="6.061303783574658E-4" />
-      <entry key="S2" value="0.2306696446550408" />
-      <entry key="S5" value="0.8868890355334414" />
-      <entry key="S10" value="1.6181067513264213" />
-      <entry key="S30" value="2.8771052746001233" />
-      <entry key="S60" value="3.7958853711754355" />
-      <entry key="M2" value="5.501527692216379" />
-      <entry key="M5" value="11.03607080454401" />
-      <entry key="M10" value="17.953108066466665" />
-      <entry key="M15" value="22.38861027030625" />
-      <entry key="M30" value="31.24658694950945" />
-      <entry key="H1" value="49.317542673411246" />
-      <entry key="H2" value="91.07472708215934" />
-      <entry key="H4" value="157.34937049473155" />
-      <entry key="D1" value="326.53550305842924" />
-      <entry key="W1" value="399.52354649077006" />
+      <entry key="MS100" value="0.9526379980439373" />
+      <entry key="MS500" value="0.9903428719330246" />
+      <entry key="S2" value="0.9975769252644544" />
+      <entry key="S5" value="0.9990300646389034" />
+      <entry key="S10" value="0.9995149315179226" />
+      <entry key="S30" value="1.0062693865824963" />
+      <entry key="S60" value="1.1602173209729816" />
+      <entry key="M2" value="1.803841164192765" />
+      <entry key="M5" value="3.377029973553133" />
+      <entry key="M10" value="5.8847741715713076" />
+      <entry key="M15" value="8.768788721900153" />
+      <entry key="M30" value="16.943315672065054" />
+      <entry key="H1" value="27.56724049763847" />
+      <entry key="H2" value="37.63063021675486" />
+      <entry key="H4" value="57.743787629546325" />
+      <entry key="D1" value="343.23210035517593" />
+      <entry key="W1" value="583.5897858142109" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
@@ -115,6 +115,7 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.main.executor": "Run",
     "Python.pet.executor": "Run",
+    "Python.pong.executor": "Run",
     "Python.war_classes.executor": "Run",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -156,7 +157,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796831180921</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Refactor War game to use Card and Deck classes">
+      <option name="closed" value="true" />
+      <created>1796843699264</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796843699264</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -164,6 +173,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Add War card game (v1) using functions and lists&#10;&#10;- Build and shuffle a 52-card deck&#10;- Deal cards and compare values with a rank dictionary&#10;- Keep score, press Enter to flip, announce the overall winner" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add War card game (v1) using functions and lists&#10;&#10;- Build and shuffle a 52-card deck&#10;- Deal cards and compare values with a rank dictionary&#10;- Keep score, press Enter to flip, announce the overall winner" />
+    <MESSAGE value="Refactor War game to use Card and Deck classes" />
+    <option name="LAST_COMMIT_MESSAGE" value="Refactor War game to use Card and Deck classes" />
   </component>
 </project>
