@@ -1,48 +1,58 @@
-import pygame
 import random
+import pygame
 
 pygame.init()
 
-# Screen setup
 WIDTH, HEIGHT = 800, 500
+WINNING_SCORE = 5
+
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Pong")
 clock = pygame.time.Clock()
 
-# 1. Store ball's position, size, and speed
-ball_x = WIDTH / 2
-ball_y = HEIGHT / 2
 ball_radius = 20
-ball_dx = 4
-ball_dy = 3
-
-# 1. Left paddle setup (x, y, width, height)
 paddle_width, paddle_height = 15, 100
 paddle_speed = 6
-left_paddle = pygame.Rect(30, HEIGHT // 2 - paddle_height // 2, paddle_width, paddle_height)
-# Right paddle setup
-right_paddle = pygame.Rect(WIDTH - 30 - paddle_width, HEIGHT // 2 - paddle_height // 2, paddle_width, paddle_height)
+start_y = HEIGHT // 2 - paddle_height // 2
 
-WINNING_SCORE = 5
-game_over = False
-winner = ""
-left_score = 0
-right_score = 0
-font = pygame.font.Font(None, 74)  # create once, before the loop
+left_paddle = pygame.Rect(30, start_y, paddle_width, paddle_height)
+right_paddle = pygame.Rect(WIDTH - 30 - paddle_width, start_y, paddle_width, paddle_height)
+
+font = pygame.font.Font(None, 74)
+small_font = pygame.font.Font(None, 36)
 
 
-def reset_ball(direction):
+def reset_ball(direction: int) -> tuple[int, int, int, int]:
     return WIDTH // 2, HEIGHT // 2, 4 * direction, random.choice([-3, 3])
 
+
+def reset_game(left_pad: pygame.Rect, right_pad: pygame.Rect) -> dict:
+    ball_x, ball_y, ball_dx, ball_dy = reset_ball(random.choice([-1, 1]))
+    left_pad.y = start_y
+    right_pad.y = start_y
+    return {
+        "ball_x": ball_x,
+        "ball_y": ball_y,
+        "ball_dx": ball_dx,
+        "ball_dy": ball_dy,
+        "left_score": 0,
+        "right_score": 0,
+        "game_over": False,
+        "winner": "",
+    }
+
+
+state = reset_game(left_paddle, right_paddle)
 
 running = True
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and state["game_over"]:
+            state = reset_game(left_paddle, right_paddle)
 
-    # 2. Read the keyboard every frame to move left_paddle
-    if not game_over:
+    if not state["game_over"]:
         keys = pygame.key.get_pressed()
         if keys[pygame.K_w]:
             left_paddle.y -= paddle_speed
@@ -53,59 +63,58 @@ while running:
         if keys[pygame.K_DOWN]:
             right_paddle.y += paddle_speed
 
-        ball_x += ball_dx
-        ball_y += ball_dy
+        state["ball_x"] += state["ball_dx"]
+        state["ball_y"] += state["ball_dy"]
 
-        # Update ball position & bounce off top/bottom
-        if ball_y - ball_radius <= 0 or ball_y + ball_radius >= HEIGHT:
-            ball_dy *= -1
+        if state["ball_y"] - ball_radius <= 0 or state["ball_y"] + ball_radius >= HEIGHT:
+            state["ball_dy"] *= -1
 
         ball_rect = pygame.Rect(
-            ball_x - ball_radius,
-            ball_y - ball_radius,
+            state["ball_x"] - ball_radius,
+            state["ball_y"] - ball_radius,
             ball_radius * 2,
             ball_radius * 2,
         )
 
-        # Bounce off paddles (direction check prevents sticking)
-        if ball_rect.colliderect(left_paddle) and ball_dx < 0:
-            ball_dx *= -1
-        if ball_rect.colliderect(right_paddle) and ball_dx > 0:
-            ball_dx *= -1
+        if ball_rect.colliderect(left_paddle) and state["ball_dx"] < 0:
+            state["ball_dx"] *= -1
+        if ball_rect.colliderect(right_paddle) and state["ball_dx"] > 0:
+            state["ball_dx"] *= -1
 
-        if ball_x + ball_radius < 0:
-            right_score += 1
-            if right_score >= WINNING_SCORE:
-                winner = "Right player"
-                game_over = True
+        if state["ball_x"] + ball_radius < 0:
+            state["right_score"] += 1
+            if state["right_score"] >= WINNING_SCORE:
+                state["winner"] = "Right player"
+                state["game_over"] = True
             else:
-                ball_x, ball_y, ball_dx, ball_dy = reset_ball(-1)
-        elif ball_x - ball_radius >= WIDTH:
-            left_score += 1
-            if left_score >= WINNING_SCORE:
-                winner = "Left player"
-                game_over = True
+                state["ball_x"], state["ball_y"], state["ball_dx"], state["ball_dy"] = reset_ball(-1)
+        elif state["ball_x"] - ball_radius >= WIDTH:
+            state["left_score"] += 1
+            if state["left_score"] >= WINNING_SCORE:
+                state["winner"] = "Left player"
+                state["game_over"] = True
             else:
-                ball_x, ball_y, ball_dx, ball_dy = reset_ball(1)
+                state["ball_x"], state["ball_y"], state["ball_dx"], state["ball_dy"] = reset_ball(1)
 
     left_paddle.clamp_ip(screen.get_rect())
     right_paddle.clamp_ip(screen.get_rect())
 
-    screen.fill((30, 30, 40))
+    screen.fill((15, 30, 65))
 
-    # 3. Clear screen, then draw ball
-    left_text = font.render(str(left_score), True, (255, 255, 255))
-    right_text = font.render(str(right_score), True, (255, 255, 255))
+    left_text = font.render(str(state["left_score"]), True, (255, 255, 255))
+    right_text = font.render(str(state["right_score"]), True, (255, 255, 255))
     screen.blit(left_text, (WIDTH // 4, 20))
     screen.blit(right_text, (WIDTH * 3 // 4, 20))
 
-    pygame.draw.circle(screen, (255, 0, 0), (ball_x, ball_y), ball_radius)
+    pygame.draw.circle(screen, (255, 0, 0), (state["ball_x"], state["ball_y"]), ball_radius)
     pygame.draw.rect(screen, (255, 255, 255), left_paddle)
     pygame.draw.rect(screen, (255, 255, 255), right_paddle)
 
-    if game_over:
-        message = font.render(f"{winner} wins!", True, (255, 255, 255))
-        screen.blit(message, message.get_rect(center=(WIDTH // 2, HEIGHT // 2)))
+    if state["game_over"]:
+        message = font.render(f"{state['winner']} wins!", True, (255, 255, 255))
+        hint = small_font.render("Press Space to play again", True, (200, 200, 200))
+        screen.blit(message, message.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 25)))
+        screen.blit(hint, hint.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 30)))
 
     pygame.display.flip()
     clock.tick(60)
