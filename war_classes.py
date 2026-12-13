@@ -37,41 +37,44 @@ class Deck:
     def __len__(self) -> int:
         return len(self.cards)
 
+def play_war() -> None:
+    deck = Deck()
+    deck.shuffle()
 
-deck = Deck()
-deck.shuffle()
+    player_score = 0
+    computer_score = 0
+    round_num = 1
 
-player_score = 0
-computer_score = 0
-round_num = 1
+    while len(deck) >= 2:
+        input(f"Round {round_num} - Press Enter to flip...")
 
-while len(deck) >= 2:
-    input(f"Round {round_num} - Press Enter to flip...")
+        player_card = deck.deal()
+        computer_card = deck.deal()
 
-    player_card = deck.deal()
-    computer_card = deck.deal()
+        print(f"---Round {round_num}---")
+        print(f"Player drew: {player_card}")
+        print(f"Computer drew: {computer_card}")
 
-    print(f"---Round {round_num}---")
-    print(f"Player drew: {player_card}")
-    print(f"Computer drew: {computer_card}")
+        if player_card.value > computer_card.value:
+            player_score += 1
+            print("You win!")
+        elif player_card.value < computer_card.value:
+            computer_score += 1
+            print("Computer wins!")
+        else:
+            print("It's a tie!")
+        print(f"Scores: Player {player_score}, Computer {computer_score}")
+        round_num += 1
 
-    if player_card.value > computer_card.value:
-        player_score += 1
-        print("You win!")
-    elif player_card.value < computer_card.value:
-        computer_score += 1
+    print("\nGAME OVER!")
+    print(f"Final score: Player {player_score}, Computer {computer_score}")
+
+    if player_score > computer_score:
+        print("Player wins!")
+    elif computer_score > player_score:
         print("Computer wins!")
     else:
-        print("It's a tie!")
-    print(f"Scores: Player {player_score}, Computer {computer_score}")
-    round_num += 1
+        print("It's a tie! No one wins!")
 
-print("\nGAME OVER!")
-print(f"Final score: Player {player_score}, Computer {computer_score}")
-
-if player_score > computer_score:
-    print("Player wins!")
-elif computer_score > player_score:
-    print("Computer wins!")
-else:
-    print("It's a tie! No one wins!")
+if __name__ == "__main__":
+    play_war()

@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1d9477c-f7ec-4219-99f8-bc5eb9d7241c" name="Changes" comment="Refactor War game to use Card and Deck classes">
+    <list default="true" id="d1d9477c-f7ec-4219-99f8-bc5eb9d7241c" name="Changes" comment="Add winning score and game-over message to Pong">
+      <change afterPath="$PROJECT_DIR$/blackjack.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pong.py" beforeDir="false" afterPath="$PROJECT_DIR$/pong.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/war_classes.py" beforeDir="false" afterPath="$PROJECT_DIR$/war_classes.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -14,7 +15,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="6" />
+    <option name="cachedIndexableFilesCount" value="14" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -26,85 +27,85 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "sirCharlesJohnson"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;sirCharlesJohnson&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/sirCharlesJohnson/War-v1-functions-and-lists.git",
-    "accountId": "26681569-3dca-4b57-b60d-707bce503a6c"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/sirCharlesJohnson/War-v1-functions-and-lists.git&quot;,
+    &quot;accountId&quot;: &quot;26681569-3dca-4b57-b60d-707bce503a6c&quot;
   }
-}]]></component>
+}</component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000183553537" />
-      <entry key="S30" value="1.0066316676505864" />
-      <entry key="S60" value="1.1628246948786485" />
-      <entry key="M2" value="1.8102778940763518" />
-      <entry key="M5" value="3.3784378409158284" />
-      <entry key="M10" value="5.803883760400489" />
-      <entry key="M15" value="8.532882306848428" />
-      <entry key="M30" value="16.015058939820094" />
-      <entry key="H1" value="25.346142046521404" />
-      <entry key="H2" value="34.01313342142373" />
-      <entry key="H4" value="52.78710648362792" />
-      <entry key="D1" value="331.842549853825" />
-      <entry key="W1" value="567.6597080216845" />
+      <entry key="MS100" value="1.0000000000146532" />
+      <entry key="MS500" value="1.0068106146795923" />
+      <entry key="S2" value="1.295764057078785" />
+      <entry key="S5" value="1.808969073897995" />
+      <entry key="S10" value="2.436398034787114" />
+      <entry key="S30" value="4.046638431251277" />
+      <entry key="S60" value="5.350307160987967" />
+      <entry key="M2" value="6.447986886278065" />
+      <entry key="M5" value="8.127008382827484" />
+      <entry key="M10" value="11.662024849547015" />
+      <entry key="M15" value="15.505647040687325" />
+      <entry key="M30" value="26.136698013533966" />
+      <entry key="H1" value="43.49696831158966" />
+      <entry key="H2" value="64.60214775463979" />
+      <entry key="H4" value="82.82207807457293" />
+      <entry key="D1" value="198.48954316526067" />
+      <entry key="W1" value="704.8257933309824" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="8.025736E-318" />
-      <entry key="S5" value="1.451423013752707E-127" />
-      <entry key="S10" value="3.8097546033212E-64" />
-      <entry key="S30" value="7.249348877439606E-22" />
-      <entry key="S60" value="2.6924614904285268E-11" />
-      <entry key="M2" value="5.188894779271121E-6" />
-      <entry key="M5" value="0.007711371002810301" />
-      <entry key="M10" value="0.09445834876190078" />
-      <entry key="M15" value="0.2529336875680292" />
-      <entry key="M30" value="0.948546727990561" />
-      <entry key="H1" value="2.239044544665474" />
-      <entry key="H2" value="3.630104908055745" />
-      <entry key="H4" value="4.965366644987603" />
-      <entry key="D1" value="11.395117957682032" />
-      <entry key="W1" value="15.931357528628885" />
+      <entry key="S2" value="8.520392795135349E-168" />
+      <entry key="S5" value="1.4865648052949922E-67" />
+      <entry key="S10" value="3.855599571136753E-34" />
+      <entry key="S30" value="7.278311539309637E-12" />
+      <entry key="S60" value="2.6978346019186655E-6" />
+      <entry key="M2" value="0.001642508630698379" />
+      <entry key="M5" value="0.0769490175118195" />
+      <entry key="M10" value="0.27744841372130713" />
+      <entry key="M15" value="0.4267234476437654" />
+      <entry key="M30" value="0.689398915099535" />
+      <entry key="H1" value="1.0004995517994462" />
+      <entry key="H2" value="1.3378841274460522" />
+      <entry key="H4" value="1.6135073285019201" />
+      <entry key="D1" value="5.029822805874611" />
+      <entry key="W1" value="18.843195990155913" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9526379980439373" />
-      <entry key="MS500" value="0.9903428719330246" />
-      <entry key="S2" value="0.9975769252644544" />
-      <entry key="S5" value="0.9990300646389034" />
-      <entry key="S10" value="0.9995149315179226" />
-      <entry key="S30" value="1.0062693865824963" />
-      <entry key="S60" value="1.1602173209729816" />
-      <entry key="M2" value="1.803841164192765" />
-      <entry key="M5" value="3.377029973553133" />
-      <entry key="M10" value="5.8847741715713076" />
-      <entry key="M15" value="8.768788721900153" />
-      <entry key="M30" value="16.943315672065054" />
-      <entry key="H1" value="27.56724049763847" />
-      <entry key="H2" value="37.63063021675486" />
-      <entry key="H4" value="57.743787629546325" />
-      <entry key="D1" value="343.23210035517593" />
-      <entry key="W1" value="583.5897858142109" />
+      <entry key="MS100" value="6.137760617782364E-4" />
+      <entry key="MS500" value="0.22787852859233212" />
+      <entry key="S2" value="0.7811532449264665" />
+      <entry key="S5" value="1.3761408701301" />
+      <entry key="S10" value="2.0622749759964987" />
+      <entry key="S30" value="3.802909789695148" />
+      <entry key="S60" value="5.191894282379753" />
+      <entry key="M2" value="6.356593997126215" />
+      <entry key="M5" value="8.155554051839681" />
+      <entry key="M10" value="11.903044449319227" />
+      <entry key="M15" value="15.900287507944096" />
+      <entry key="M30" value="26.800655112760236" />
+      <entry key="H1" value="44.47804579006885" />
+      <entry key="H2" value="65.9265212779415" />
+      <entry key="H4" value="84.42724182528411" />
+      <entry key="D1" value="203.5163968521177" />
+      <entry key="W1" value="723.6674983204982" />
     </decayedShown>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 5,
-  "fromUser": false
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3NCDcPJn7CM3K07ktvyFis9xGxK" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -113,6 +114,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.blackjack.executor": "Run",
     "Python.main.executor": "Run",
     "Python.pet.executor": "Run",
     "Python.pong.executor": "Run",
@@ -126,14 +128,21 @@
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "master",
     "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "/Users/charlesjohnson/PyCharmMiscProject/WarCardGame/assets",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.fileTypes",
     "to.speed.mode.migration.done": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/assets" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -165,7 +174,31 @@
       <option name="project" value="LOCAL" />
       <updated>1796843699264</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Add scoring and ball reset to Pong">
+      <option name="closed" value="true" />
+      <created>1796913101178</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1796913101178</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Add scoring and ball reset to Pong">
+      <option name="closed" value="true" />
+      <created>1796913113033</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1796913113033</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Add winning score and game-over message to Pong">
+      <option name="closed" value="true" />
+      <created>1796923759632</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1796923759633</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -174,6 +207,19 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Add War card game (v1) using functions and lists&#10;&#10;- Build and shuffle a 52-card deck&#10;- Deal cards and compare values with a rank dictionary&#10;- Keep score, press Enter to flip, announce the overall winner" />
     <MESSAGE value="Refactor War game to use Card and Deck classes" />
-    <option name="LAST_COMMIT_MESSAGE" value="Refactor War game to use Card and Deck classes" />
+    <MESSAGE value="Add scoring and ball reset to Pong" />
+    <MESSAGE value="Add winning score and game-over message to Pong" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add winning score and game-over message to Pong" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/pong.py</url>
+          <line>85</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>
