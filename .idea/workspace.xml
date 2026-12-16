@@ -5,9 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d1d9477c-f7ec-4219-99f8-bc5eb9d7241c" name="Changes" comment="Add winning score and game-over message to Pong">
-      <change afterPath="$PROJECT_DIR$/blackjack.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/war_classes.py" beforeDir="false" afterPath="$PROJECT_DIR$/war_classes.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/blackjack.py" beforeDir="false" afterPath="$PROJECT_DIR$/blackjack.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -15,7 +14,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="14" />
+    <option name="cachedIndexableFilesCount" value="15" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -45,61 +44,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000146532" />
-      <entry key="MS500" value="1.0068106146795923" />
-      <entry key="S2" value="1.295764057078785" />
-      <entry key="S5" value="1.808969073897995" />
-      <entry key="S10" value="2.436398034787114" />
-      <entry key="S30" value="4.046638431251277" />
-      <entry key="S60" value="5.350307160987967" />
-      <entry key="M2" value="6.447986886278065" />
-      <entry key="M5" value="8.127008382827484" />
-      <entry key="M10" value="11.662024849547015" />
-      <entry key="M15" value="15.505647040687325" />
-      <entry key="M30" value="26.136698013533966" />
-      <entry key="H1" value="43.49696831158966" />
-      <entry key="H2" value="64.60214775463979" />
-      <entry key="H4" value="82.82207807457293" />
-      <entry key="D1" value="198.48954316526067" />
-      <entry key="W1" value="704.8257933309824" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000017522" />
+      <entry key="S2" value="1.0011505185819811" />
+      <entry key="S5" value="1.0667355824053737" />
+      <entry key="S10" value="1.2583323100298796" />
+      <entry key="S30" value="1.6368839711377343" />
+      <entry key="S60" value="1.7994906431566062" />
+      <entry key="M2" value="1.9469446231963934" />
+      <entry key="M5" value="2.60718609151656" />
+      <entry key="M10" value="5.540801231141051" />
+      <entry key="M15" value="10.486402503026973" />
+      <entry key="M30" value="27.310973055105247" />
+      <entry key="H1" value="54.27896798946387" />
+      <entry key="H2" value="86.506952609819" />
+      <entry key="H4" value="115.10814646143463" />
+      <entry key="D1" value="242.3852599365324" />
+      <entry key="W1" value="752.0691324368531" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="8.520392795135349E-168" />
-      <entry key="S5" value="1.4865648052949922E-67" />
-      <entry key="S10" value="3.855599571136753E-34" />
-      <entry key="S30" value="7.278311539309637E-12" />
-      <entry key="S60" value="2.6978346019186655E-6" />
-      <entry key="M2" value="0.001642508630698379" />
-      <entry key="M5" value="0.0769490175118195" />
-      <entry key="M10" value="0.27744841372130713" />
-      <entry key="M15" value="0.4267234476437654" />
-      <entry key="M30" value="0.689398915099535" />
-      <entry key="H1" value="1.0004995517994462" />
-      <entry key="H2" value="1.3378841274460522" />
-      <entry key="H4" value="1.6135073285019201" />
-      <entry key="D1" value="5.029822805874611" />
-      <entry key="W1" value="18.843195990155913" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="3.730742926839814E-170" />
+      <entry key="S10" value="2.0035504812994134E-85" />
+      <entry key="S30" value="7.722825401360463E-29" />
+      <entry key="S60" value="1.2010803275807125E-14" />
+      <entry key="M2" value="1.5360061589492986E-7" />
+      <entry key="M5" value="0.0028891997299495685" />
+      <entry key="M10" value="0.08200604751924144" />
+      <entry key="M15" value="0.2601423923257495" />
+      <entry key="M30" value="0.8687960663594" />
+      <entry key="H1" value="1.6945359156812931" />
+      <entry key="H2" value="2.5015491605311424" />
+      <entry key="H4" value="3.1253402852476917" />
+      <entry key="D1" value="6.855858241706446" />
+      <entry key="W1" value="20.76692088418593" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="6.137760617782364E-4" />
-      <entry key="MS500" value="0.22787852859233212" />
-      <entry key="S2" value="0.7811532449264665" />
-      <entry key="S5" value="1.3761408701301" />
-      <entry key="S10" value="2.0622749759964987" />
-      <entry key="S30" value="3.802909789695148" />
-      <entry key="S60" value="5.191894282379753" />
-      <entry key="M2" value="6.356593997126215" />
-      <entry key="M5" value="8.155554051839681" />
-      <entry key="M10" value="11.903044449319227" />
-      <entry key="M15" value="15.900287507944096" />
-      <entry key="M30" value="26.800655112760236" />
-      <entry key="H1" value="44.47804579006885" />
-      <entry key="H2" value="65.9265212779415" />
-      <entry key="H4" value="84.42724182528411" />
-      <entry key="D1" value="203.5163968521177" />
-      <entry key="W1" value="723.6674983204982" />
+      <entry key="MS100" value="5.702397341289283E-6" />
+      <entry key="MS500" value="0.08937406164932415" />
+      <entry key="S2" value="0.5479126784943095" />
+      <entry key="S5" value="0.8520608989732574" />
+      <entry key="S10" value="1.1443405735040975" />
+      <entry key="S30" value="1.5972284629289257" />
+      <entry key="S60" value="1.7794331305893292" />
+      <entry key="M2" value="1.936748995356257" />
+      <entry key="M5" value="2.605039563708724" />
+      <entry key="M10" value="5.61556173549507" />
+      <entry key="M15" value="10.735205895814769" />
+      <entry key="M30" value="28.161857148970206" />
+      <entry key="H1" value="55.95443060049351" />
+      <entry key="H2" value="88.99302892632147" />
+      <entry key="H4" value="118.22317457274184" />
+      <entry key="D1" value="249.2376362032738" />
+      <entry key="W1" value="772.8344821266949" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -111,33 +110,33 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.blackjack.executor": "Run",
-    "Python.main.executor": "Run",
-    "Python.pet.executor": "Run",
-    "Python.pong.executor": "Run",
-    "Python.war_classes.executor": "Run",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "master",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "/Users/charlesjohnson/PyCharmMiscProject/WarCardGame/assets",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.fileTypes",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.blackjack.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.pet.executor&quot;: &quot;Run&quot;,
+    &quot;Python.pong.executor&quot;: &quot;Run&quot;,
+    &quot;Python.war_classes.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/charlesjohnson/PyCharmMiscProject/WarCardGame/assets&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.fileTypes&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/assets" />

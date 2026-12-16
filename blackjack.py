@@ -1,5 +1,3 @@
-from doctest import testsource
-
 from war_classes import Card, Deck
 
 
@@ -32,21 +30,77 @@ class Hand:
         return ", ".join(str(card) for card in self.cards)
 
 
-if __name__ == "__main__":
+def play_blackjack() -> None:
     deck = Deck()
-    # deck.shuffle()
-    hand = Hand()
-    hand.add(deck.deal())
-    hand.add(deck.deal())
+    deck.shuffle()
+    player = Hand()
+    dealer = Hand()
 
-tests = [
-    [Card("Ace", "♠"), Card("King", "♥")],  # 21
-    [Card("Ace", "♠"), Card("Ace", "♥"), Card("9", "♦")],  # 21
-    [Card("Ace", "♠"), Card("5", "♥"), Card("King", "♦")],  # 16
-    [Card("Ace", "♠"), Card("Ace", "♥"), Card("Ace", "♦")],  # 13
-]
-for cards in tests:
-    hand = Hand()
-    for card in cards:
-        hand.add(card)
-    print(hand, "=", hand.total())
+    # Initial two-card deal
+    for _ in range(2):
+        player.add(deck.deal())
+        dealer.add(deck.deal())
+
+    print(f"Your hand: {player} = {player.total()}")
+    print(f"Dealer shows: {dealer.cards[0]}")
+
+    # Player turn: Hit or Stand
+    while player.total() < 21:
+        print(f"Your hand: {player} Total: {player.total()}")
+        choice = input("Do you want to (H)it or (S)tand? ").strip().lower()
+
+        if choice in ("h", "hit"):
+            card = deck.deal()
+            player.add(card)
+            print(f"You drew {card} -> Hand: {player}")
+        elif choice in ("s", "stand"):
+            break
+        else:
+            print("Please enter either 'h', 'hit' or 'stand'.")
+
+    if player.total() > 21:
+        print(f"Bust! You went over 21!")
+        return
+
+    # Dealers turn
+    print("\nDealer's turn...")
+    print(f"Dealer reveals: {dealer} (Total: {dealer.total()})")
+
+    while dealer.total() < 17:
+        card = deck.deal()
+        dealer.add(card)
+        print(f"Dealer draws {card} -> {dealer} (Total: {dealer.total()})")
+
+    # Determine the result
+    player_total = player.total()
+    dealer_total = dealer.total()
+
+    print(f"\nFinal Totals - You: {player_total}  | Dealer: {dealer_total}")
+
+    if dealer_total > 21:
+        print("Dealer busts! You win!")
+    elif player_total > dealer_total:
+        print("You win!")
+    elif dealer_total > player_total:
+        print("Dealer wins!")
+    else:
+        print("It's a tie!")
+
+
+def run_test() -> None:
+    tests = [
+        [Card("Ace", "♠"), Card("King", "♥")],  # 21
+        [Card("Ace", "♠"), Card("Ace", "♥"), Card("9", "♦")],  # 21
+        [Card("Ace", "♠"), Card("5", "♥"), Card("King", "♦")],  # 16
+        [Card("Ace", "♠"), Card("Ace", "♥"), Card("Ace", "♦")],  # 13
+    ]
+    for cards in tests:
+        hand = Hand()
+        for card in cards:
+            hand.add(card)
+        print(hand, "=", hand.total())
+
+
+if __name__ == "__main__":
+    play_blackjack()
+    # run_test()
