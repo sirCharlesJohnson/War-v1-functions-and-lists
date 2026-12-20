@@ -26,6 +26,9 @@ class Hand:
 
         return score
 
+    def is_blackjack(self) -> bool:
+        return len(self.cards) == 2 and self.total() == 21
+
     def __str__(self) -> str:
         return ", ".join(str(card) for card in self.cards)
 
@@ -43,6 +46,16 @@ def play_blackjack() -> None:
 
     print(f"Your hand: {player} = {player.total()}")
     print(f"Dealer shows: {dealer.cards[0]}")
+
+    if player.is_blackjack() or dealer.is_blackjack():
+        print(f"\nDealer reveals: {dealer}")
+        if player.is_blackjack() and dealer.is_blackjack():
+            print("Both have Blackjack! Push (tie).")  # push
+        elif player.is_blackjack():
+            print("Natural Blackjack! You win!")  # player wins
+        else:
+            print("Dealer has Blackjack! Dealer wins!")  # dealer wins
+        return
 
     # Player turn: Hit or Stand
     while player.total() < 21:
@@ -101,6 +114,23 @@ def run_test() -> None:
         print(hand, "=", hand.total())
 
 
+def ask_yes_no(prompt: str) -> bool:
+    while True:
+        answer = input(prompt).strip().lower()
+        if answer in ("y", "yes"):
+            return True
+        elif answer in ("n", "no"):
+            return False
+        print("Please enter either 'y' or 'n'.")
+
+
+def main() -> None:
+    while True:
+        play_blackjack()
+        if not ask_yes_no("\nDo you want to play again? (y/n): "):
+            print("Thank you for playing!")
+            break
+
+
 if __name__ == "__main__":
-    play_blackjack()
-    # run_test()
+    main()
