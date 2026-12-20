@@ -1,5 +1,7 @@
 from war_classes import Card, Deck
 
+TEST_DECK: list[Card] | None = None     # None = normal shuffled game
+
 
 class Hand:
     def __init__(self) -> None:
@@ -33,33 +35,29 @@ class Hand:
         return ", ".join(str(card) for card in self.cards)
 
 
-def play_blackjack() -> None:
-    deck = Deck()
-    deck.shuffle()
-    player = Hand()
-    dealer = Hand()
-
+def deal_opening_hands(deck: Deck, player: Hand, dealer: Hand) -> None:
     # Initial two-card deal
     for _ in range(2):
         player.add(deck.deal())
         dealer.add(deck.deal())
 
-    print(f"Your hand: {player} = {player.total()}")
-    print(f"Dealer shows: {dealer.cards[0]}")
 
+def settle_naturals(player: Hand, dealer: Hand) -> bool:
+    # Determine the result
     if player.is_blackjack() or dealer.is_blackjack():
         print(f"\nDealer reveals: {dealer}")
         if player.is_blackjack() and dealer.is_blackjack():
-            print("Both have Blackjack! Push (tie).")  # push
+            print("Both have Blackjack! Push (tie).")
         elif player.is_blackjack():
-            print("Natural Blackjack! You win!")  # player wins
+            print("Natural Blackjack! You win!")
         else:
-            print("Dealer has Blackjack! Dealer wins!")  # dealer wins
-        return
+            print("Dealer has Blackjack! Dealer wins!")
+        return True  # a natural ended the hand
+    return False  # no natural, sso the game carries on
 
+def player_turn(deck: Deck, player: Hand, dealer: Hand) -> None:
     # Player turn: Hit or Stand
     while player.total() < 21:
-        print(f"Your hand: {player} Total: {player.total()}")
         choice = input("Do you want to (H)it or (S)tand? ").strip().lower()
 
         if choice in ("h", "hit"):
@@ -71,10 +69,9 @@ def play_blackjack() -> None:
         else:
             print("Please enter either 'h', 'hit' or 'stand'.")
 
-    if player.total() > 21:
-        print(f"Bust! You went over 21!")
-        return
 
+
+def dealer_turn(deck: Deck, dealer: Hand) -> None:
     # Dealers turn
     print("\nDealer's turn...")
     print(f"Dealer reveals: {dealer} (Total: {dealer.total()})")
@@ -84,11 +81,13 @@ def play_blackjack() -> None:
         dealer.add(card)
         print(f"Dealer draws {card} -> {dealer} (Total: {dealer.total()})")
 
-    # Determine the result
+
+
+def settle_hand(player: Hand, dealer: Hand) -> None:
     player_total = player.total()
     dealer_total = dealer.total()
 
-    print(f"\nFinal Totals - You: {player_total}  | Dealer: {dealer_total}")
+    print(f"\nFinal Totals - You: {player_total} | Dealer: {dealer_total}")
 
     if dealer_total > 21:
         print("Dealer busts! You win!")
@@ -98,6 +97,30 @@ def play_blackjack() -> None:
         print("Dealer wins!")
     else:
         print("It's a tie!")
+
+
+
+def play_blackjack() -> None:
+    deck = Deck()
+    deck.shuffle()
+    if TEST_DECK:
+        deck.cards = list(TEST_DECK)
+    player = Hand()
+    dealer = Hand()
+
+    deal_opening_hands(deck, player, dealer)
+    print(f"Your hand: {player} = {player.total()}")
+    print(f"Dealer shows: {dealer.cards[0]}")
+    if settle_naturals(player, dealer):
+        return
+
+    player_turn(deck, player, dealer)
+    if player.total() > 21:
+        print("Bust! You went over 21!")
+        return
+
+    dealer_turn(deck, dealer)
+    settle_hand(player, dealer)
 
 
 def run_test() -> None:
