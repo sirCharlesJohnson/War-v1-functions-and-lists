@@ -1,6 +1,7 @@
 from war_classes import Card, Deck
 
-TEST_DECK: list[Card] | None = None     # None = normal shuffled game
+TEST_DECK: list[Card] | None = None  # None = normal shuffled game
+STARTING_CHIPS = 100
 
 
 class Hand:
@@ -41,21 +42,27 @@ def deal_opening_hands(deck: Deck, player: Hand, dealer: Hand) -> None:
         player.add(deck.deal())
         dealer.add(deck.deal())
 
+    print(f"\nYour hand: {player} (Total: {player.total()})")
+    print(f"Dealer shows: {dealer.cards[0]}")
 
-def settle_naturals(player: Hand, dealer: Hand) -> bool:
+
+def settle_naturals(player: Hand, dealer: Hand) -> str | None:
     # Determine the result
-    if player.is_blackjack() or dealer.is_blackjack():
-        print(f"\nDealer reveals: {dealer}")
-        if player.is_blackjack() and dealer.is_blackjack():
-            print("Both have Blackjack! Push (tie).")
-        elif player.is_blackjack():
-            print("Natural Blackjack! You win!")
-        else:
-            print("Dealer has Blackjack! Dealer wins!")
-        return True  # a natural ended the hand
-    return False  # no natural, sso the game carries on
+    if not (player.is_blackjack() or dealer.is_blackjack()):
+        return None
+    print(f"\nDealer reveals: {dealer} (Total: {dealer.total()})")
+    if player.is_blackjack() and dealer.is_blackjack():
+        print("Both have Blackjack! Push (tie).")
+        return "push"
+    elif player.is_blackjack():
+        print("Natural Blackjack! You win!")
+        return "blackjack"
+    else:
+        print("Dealer has Blackjack! Dealer wins!")
+        return "lose"
 
-def player_turn(deck: Deck, player: Hand, dealer: Hand) -> None:
+
+def player_turn(deck: Deck, player: Hand) -> None:
     # Player turn: Hit or Stand
     while player.total() < 21:
         choice = input("Do you want to (H)it or (S)tand? ").strip().lower()
@@ -63,12 +70,11 @@ def player_turn(deck: Deck, player: Hand, dealer: Hand) -> None:
         if choice in ("h", "hit"):
             card = deck.deal()
             player.add(card)
-            print(f"You drew {card} -> Hand: {player}")
+            print(f"You drew {card} -> Hand: {player} (Total: {player.total()})")
         elif choice in ("s", "stand"):
             break
         else:
             print("Please enter either 'h', 'hit' or 'stand'.")
-
 
 
 def dealer_turn(deck: Deck, dealer: Hand) -> None:
@@ -82,8 +88,7 @@ def dealer_turn(deck: Deck, dealer: Hand) -> None:
         print(f"Dealer draws {card} -> {dealer} (Total: {dealer.total()})")
 
 
-
-def settle_hand(player: Hand, dealer: Hand) -> None:
+def settle_hand(player: Hand, dealer: Hand) -> str:
     player_total = player.total()
     dealer_total = dealer.total()
 
@@ -91,36 +96,87 @@ def settle_hand(player: Hand, dealer: Hand) -> None:
 
     if dealer_total > 21:
         print("Dealer busts! You win!")
+        return "win"
     elif player_total > dealer_total:
         print("You win!")
+        return "win"
     elif dealer_total > player_total:
         print("Dealer wins!")
+        return "lose"
     else:
         print("It's a tie!")
+        return "push"
 
 
-
-def play_blackjack() -> None:
+def play_blackjack() -> str:
     deck = Deck()
     deck.shuffle()
     if TEST_DECK:
-        deck.cards = list(TEST_DECK)
+        deck.cards.extend(TEST_DECK)
     player = Hand()
     dealer = Hand()
 
     deal_opening_hands(deck, player, dealer)
-    print(f"Your hand: {player} = {player.total()}")
-    print(f"Dealer shows: {dealer.cards[0]}")
-    if settle_naturals(player, dealer):
-        return
+    natural_outcome = settle_naturals(player, dealer)
+    if natural_outcome is not None:
+        return natural_outcome
 
-    player_turn(deck, player, dealer)
+    player_turn(deck, player)
     if player.total() > 21:
         print("Bust! You went over 21!")
-        return
+        return "lose"
 
     dealer_turn(deck, dealer)
-    settle_hand(player, dealer)
+    return settle_hand(player, dealer)
+
+
+def ask_bet(chips: int) -> int:
+    bet = 0
+    while not (1 <= bet <= chips):
+        raw = input(f"What do you want to bet (1-{chips} chips)? ").strip()
+        try:
+            bet = int(raw)
+        except ValueError:
+            print("Please enter a number.")
+            continue
+
+        if not (1 <= bet <= chips):
+            print(f"Bets must be between 1 and {chips}.")
+    return bet
+
+
+def apply_result(chips: int, bet: int, outcome: str) -> int:
+    if outcome == "blackjack":
+        payout = bet * 3 // 2
+        print(f"Blackjack pays 3:2! (+{payout} chips)")
+        return chips + payout
+    elif outcome == "win":
+        print(f"You won {bet} chips!")
+        return chips + bet
+    elif outcome == "lose":
+        print(f"You lost {bet} chips.")
+        return chips - bet
+    elif outcome == "push":
+        print("Push! Your bet is returned.")
+        return chips
+    else:
+        raise ValueError(f"Unknown outcome: {outcome!r}")
+
+
+def main() -> None:
+    chips = STARTING_CHIPS
+    while True:
+        print(f"\nChips: {chips}")
+        bet = ask_bet(chips)
+        outcome = play_blackjack()
+        chips = apply_result(chips, bet, outcome)
+        print(f"Chips: {chips}")
+        if chips <= 0:
+            print("You're out of chips. Game over!")
+            break
+        if not ask_yes_no("\nPlay another hand? (y/n): "):
+            print(f"You cash out with {chips} chips.")
+            break
 
 
 def run_test() -> None:
@@ -145,14 +201,6 @@ def ask_yes_no(prompt: str) -> bool:
         elif answer in ("n", "no"):
             return False
         print("Please enter either 'y' or 'n'.")
-
-
-def main() -> None:
-    while True:
-        play_blackjack()
-        if not ask_yes_no("\nDo you want to play again? (y/n): "):
-            print("Thank you for playing!")
-            break
 
 
 if __name__ == "__main__":

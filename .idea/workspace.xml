@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1d9477c-f7ec-4219-99f8-bc5eb9d7241c" name="Changes" comment="Add ask_yes_no helper and play-again loop to Blackjack">
+    <list default="true" id="d1d9477c-f7ec-4219-99f8-bc5eb9d7241c" name="Changes" comment="Refactor Blackjack into smaller functions">
       <change beforePath="$PROJECT_DIR$/blackjack.py" beforeDir="false" afterPath="$PROJECT_DIR$/blackjack.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -43,61 +43,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000000000003" />
-      <entry key="MS500" value="1.001258929349526" />
-      <entry key="S2" value="1.2131637953049932" />
-      <entry key="S5" value="1.7792076828634702" />
-      <entry key="S10" value="2.3912427942665304" />
-      <entry key="S30" value="3.259318260985768" />
-      <entry key="S60" value="3.6080466627134014" />
-      <entry key="M2" value="4.1258571618494555" />
-      <entry key="M5" value="6.185982901306825" />
-      <entry key="M10" value="8.800025013172155" />
-      <entry key="M15" value="11.48895451807825" />
-      <entry key="M30" value="21.746226152557867" />
-      <entry key="H1" value="43.26252492925395" />
-      <entry key="H2" value="74.66645973148535" />
-      <entry key="H4" value="108.16606853438454" />
-      <entry key="D1" value="186.07472658777692" />
-      <entry key="W1" value="695.9517482491204" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0000014805780395" />
+      <entry key="S60" value="1.004038990077236" />
+      <entry key="M2" value="1.2550185346630949" />
+      <entry key="M5" value="4.37632105535337" />
+      <entry key="M10" value="9.164018268890654" />
+      <entry key="M15" value="12.011765403141327" />
+      <entry key="M30" value="16.89735759916712" />
+      <entry key="H1" value="26.577668584170187" />
+      <entry key="H2" value="43.64519420503206" />
+      <entry key="H4" value="61.5044012208317" />
+      <entry key="D1" value="89.02549210974186" />
+      <entry key="W1" value="485.02867630147523" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="2.6423400818547638E-86" />
-      <entry key="S5" value="5.872127612618361E-35" />
-      <entry key="S10" value="7.662980890370512E-18" />
-      <entry key="S30" value="1.9715111950141367E-6" />
-      <entry key="S60" value="0.0014041051224940877" />
-      <entry key="M2" value="0.037471390720700916" />
-      <entry key="M5" value="0.268844923456196" />
-      <entry key="M10" value="0.5227895096502583" />
-      <entry key="M15" value="0.6796684044911682" />
-      <entry key="M30" value="1.1336533669279052" />
-      <entry key="H1" value="2.0143965483208928" />
-      <entry key="H2" value="3.0478660079043234" />
-      <entry key="H4" value="3.8675601299291684" />
-      <entry key="D1" value="5.1258670663013435" />
-      <entry key="W1" value="18.495833618099734" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="5.217023954377638E-243" />
+      <entry key="S30" value="1.734366768543862E-81" />
+      <entry key="S60" value="4.164572929537751E-41" />
+      <entry key="M2" value="6.453350238359387E-21" />
+      <entry key="M5" value="8.393536632176965E-9" />
+      <entry key="M10" value="9.238570830404972E-5" />
+      <entry key="M15" value="0.002116430029789941" />
+      <entry key="M30" value="0.054256622442189685" />
+      <entry key="H1" value="0.3081146736449412" />
+      <entry key="H2" value="0.7702885885484124" />
+      <entry key="H4" value="1.235142257466813" />
+      <entry key="D1" value="1.931626928777518" />
+      <entry key="W1" value="12.313340389192158" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9592641193252673" />
-      <entry key="MS500" value="0.9929652320370357" />
-      <entry key="S2" value="1.2106436056751866" />
-      <entry key="S5" value="1.7777229178056018" />
-      <entry key="S10" value="2.390234733638669" />
-      <entry key="S30" value="3.258853926196314" />
-      <entry key="S60" value="3.6089217629433783" />
-      <entry key="M2" value="4.1600365152081284" />
-      <entry key="M5" value="6.44639507710315" />
-      <entry key="M10" value="9.314624674438784" />
-      <entry key="M15" value="12.160831312213087" />
-      <entry key="M30" value="22.870043131655752" />
-      <entry key="H1" value="45.264049401432544" />
-      <entry key="H2" value="77.70124378204113" />
-      <entry key="H4" value="112.02316831582623" />
-      <entry key="D1" value="191.19748322744147" />
-      <entry key="W1" value="714.4460720423963" />
+      <entry key="MS100" value="4.862062939908073E-6" />
+      <entry key="MS500" value="0.08656934175693277" />
+      <entry key="S2" value="0.5424266626049017" />
+      <entry key="S5" value="0.7829542962565428" />
+      <entry key="S10" value="0.8848470468146135" />
+      <entry key="S30" value="0.9600415963429897" />
+      <entry key="S60" value="0.9837969243751606" />
+      <entry key="M2" value="1.24307796997602" />
+      <entry key="M5" value="4.362364300603867" />
+      <entry key="M10" value="9.149782182015947" />
+      <entry key="M15" value="12.001331595193353" />
+      <entry key="M30" value="16.942364127949993" />
+      <entry key="H1" value="26.87708634670986" />
+      <entry key="H2" value="44.40713894518626" />
+      <entry key="H4" value="62.73321457497439" />
+      <entry key="D1" value="90.95551655481597" />
+      <entry key="W1" value="497.34093349194524" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -212,7 +212,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797780051929</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Refactor Blackjack into smaller functions">
+      <option name="closed" value="true" />
+      <created>1797791352625</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1797791352625</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -225,6 +233,7 @@
     <MESSAGE value="Add winning score and game-over message to Pong" />
     <MESSAGE value="Add dealer turn and results to Blackjack" />
     <MESSAGE value="Add ask_yes_no helper and play-again loop to Blackjack" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add ask_yes_no helper and play-again loop to Blackjack" />
+    <MESSAGE value="Refactor Blackjack into smaller functions" />
+    <option name="LAST_COMMIT_MESSAGE" value="Refactor Blackjack into smaller functions" />
   </component>
 </project>
