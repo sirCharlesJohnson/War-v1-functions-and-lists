@@ -171,9 +171,9 @@ def apply_result(chips: int, bet: int, outcome: Outcome) -> int:
         raise ValueError(f"Unknown outcome: {outcome}")
 
 
-def main() -> None:
+def play_session() -> int:
     chips = STARTING_CHIPS
-    while True:
+    while chips > 0:
         print(f"\nChips: {chips}")
         bet = ask_bet(chips)
         outcome = play_blackjack()
@@ -185,7 +185,19 @@ def main() -> None:
         if not ask_yes_no("\nPlay another hand? (y/n): "):
             print(f"You cash out with {chips} chips.")
             break
+    return chips
 
+
+def main() -> None:
+    while True:
+        chips = play_session()
+        if chips == 0:
+            if not ask_yes_no("\nStart over with fresh chips? (y/n): "):
+                print("Thank you for playing!")
+                break
+        else:
+            print("Thank you for playing!")
+            break
 
 def run_test() -> None:
     tests = [
