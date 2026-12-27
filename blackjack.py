@@ -1,7 +1,15 @@
+from enum import Enum
 from war_classes import Card, Deck
 
 TEST_DECK: list[Card] | None = None  # None = normal shuffled game
 STARTING_CHIPS = 100
+
+
+class Outcome(Enum):
+    BLACKJACK = "blackjack"
+    WIN = "win"
+    LOSE = "lose"
+    PUSH = "push"
 
 
 class Hand:
@@ -46,20 +54,20 @@ def deal_opening_hands(deck: Deck, player: Hand, dealer: Hand) -> None:
     print(f"Dealer shows: {dealer.cards[0]}")
 
 
-def settle_naturals(player: Hand, dealer: Hand) -> str | None:
+def settle_naturals(player: Hand, dealer: Hand) -> Outcome | None:
     # Determine the result
     if not (player.is_blackjack() or dealer.is_blackjack()):
         return None
     print(f"\nDealer reveals: {dealer} (Total: {dealer.total()})")
     if player.is_blackjack() and dealer.is_blackjack():
         print("Both have Blackjack! Push (tie).")
-        return "push"
+        return Outcome.PUSH
     elif player.is_blackjack():
         print("Natural Blackjack! You win!")
-        return "blackjack"
+        return Outcome.BLACKJACK
     else:
         print("Dealer has Blackjack! Dealer wins!")
-        return "lose"
+        return Outcome.LOSE
 
 
 def player_turn(deck: Deck, player: Hand) -> None:
@@ -88,7 +96,7 @@ def dealer_turn(deck: Deck, dealer: Hand) -> None:
         print(f"Dealer draws {card} -> {dealer} (Total: {dealer.total()})")
 
 
-def settle_hand(player: Hand, dealer: Hand) -> str:
+def settle_hand(player: Hand, dealer: Hand) -> Outcome:
     player_total = player.total()
     dealer_total = dealer.total()
 
@@ -96,19 +104,19 @@ def settle_hand(player: Hand, dealer: Hand) -> str:
 
     if dealer_total > 21:
         print("Dealer busts! You win!")
-        return "win"
+        return Outcome.WIN
     elif player_total > dealer_total:
         print("You win!")
-        return "win"
+        return Outcome.WIN
     elif dealer_total > player_total:
         print("Dealer wins!")
-        return "lose"
+        return Outcome.LOSE
     else:
         print("It's a tie!")
-        return "push"
+        return Outcome.PUSH
 
 
-def play_blackjack() -> str:
+def play_blackjack() -> Outcome:
     deck = Deck()
     deck.shuffle()
     if TEST_DECK:
@@ -124,7 +132,7 @@ def play_blackjack() -> str:
     player_turn(deck, player)
     if player.total() > 21:
         print("Bust! You went over 21!")
-        return "lose"
+        return Outcome.LOSE
 
     dealer_turn(deck, dealer)
     return settle_hand(player, dealer)
@@ -145,22 +153,22 @@ def ask_bet(chips: int) -> int:
     return bet
 
 
-def apply_result(chips: int, bet: int, outcome: str) -> int:
-    if outcome == "blackjack":
+def apply_result(chips: int, bet: int, outcome: Outcome) -> int:
+    if outcome == Outcome.BLACKJACK:
         payout = bet * 3 // 2
         print(f"Blackjack pays 3:2! (+{payout} chips)")
         return chips + payout
-    elif outcome == "win":
+    elif outcome == Outcome.WIN:
         print(f"You won {bet} chips!")
         return chips + bet
-    elif outcome == "lose":
+    elif outcome == Outcome.LOSE:
         print(f"You lost {bet} chips.")
         return chips - bet
-    elif outcome == "push":
+    elif outcome == Outcome.PUSH:
         print("Push! Your bet is returned.")
         return chips
     else:
-        raise ValueError(f"Unknown outcome: {outcome!r}")
+        raise ValueError(f"Unknown outcome: {outcome}")
 
 
 def main() -> None:
