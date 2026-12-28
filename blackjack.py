@@ -1,7 +1,10 @@
 from enum import Enum
 from war_classes import Card, Deck
+from dataclasses import dataclass
 
-TEST_DECK: list[Card] | None = None  # None = normal shuffled game
+
+TEST_DECK = [Card("10", "♠"), Card("7", "♦"), Card("6", "♥"), Card("10", "♣"), Card("5", "♠")]
+#TEST_DECK: list[Card] | None = None  # None = normal shuffled game
 STARTING_CHIPS = 100
 
 
@@ -10,6 +13,12 @@ class Outcome(Enum):
     WIN = "win"
     LOSE = "lose"
     PUSH = "push"
+
+
+@dataclass
+class HandResult:
+    outcome: Outcome
+    bet: int  # the FINAL bet: doubled if the player doubled down
 
 
 class Hand:
@@ -70,19 +79,34 @@ def settle_naturals(player: Hand, dealer: Hand) -> Outcome | None:
         return Outcome.LOSE
 
 
-def player_turn(deck: Deck, player: Hand) -> None:
-    # Player turn: Hit or Stand
+def player_turn(deck: Deck, player: Hand, can_double: bool) -> bool:
+    """Returns True if the player doubled down, False otherwise."""
     while player.total() < 21:
-        choice = input("Do you want to (H)it or (S)tand? ").strip().lower()
+        # offer Double Down only on the opening 2 cards when chips allow
+        offer_double = can_double and len(player.cards) == 2
+
+        if offer_double:
+            choice = input("Do you want to Hit, Stand, or Double down (h/s/d)? ").strip().lower()
+        else:
+            choice = input("Do you want to Hit, or Stand (h/s)? ").strip().lower()
 
         if choice in ("h", "hit"):
             card = deck.deal()
             player.add(card)
             print(f"You drew {card} -> Hand: {player} (Total: {player.total()})")
         elif choice in ("s", "stand"):
-            break
+            return False
+        elif offer_double and choice in ("d", "double", "double down"):
+            card = deck.deal()
+            player.add(card)
+            print(f"Double down! You drew {card} -> Hand: {player} (Total: {player.total()})")
         else:
-            print("Please enter either 'h', 'hit' or 'stand'.")
+            if offer_double:
+                print("Please enter 'h', 's', or 'd'.")
+            else:
+                print("Please enter either 'h', 'hit' or 'stand'.")
+
+    return False
 
 
 def dealer_turn(deck: Deck, dealer: Hand) -> None:
@@ -116,7 +140,7 @@ def settle_hand(player: Hand, dealer: Hand) -> Outcome:
         return Outcome.PUSH
 
 
-def play_blackjack() -> Outcome:
+def play_blackjack(chips: int, bet: int) -> HandResult:
     deck = Deck()
     deck.shuffle()
     if TEST_DECK:
@@ -127,15 +151,18 @@ def play_blackjack() -> Outcome:
     deal_opening_hands(deck, player, dealer)
     natural_outcome = settle_naturals(player, dealer)
     if natural_outcome is not None:
-        return natural_outcome
+        return HandResult(natural_outcome, bet)
 
-    player_turn(deck, player)
+    can_double = chips >= bet * 2
+    if player_turn(deck, player, can_double):
+        bet *= 2
+
     if player.total() > 21:
         print("Bust! You went over 21!")
-        return Outcome.LOSE
+        return HandResult(Outcome.LOSE, bet)
 
     dealer_turn(deck, dealer)
-    return settle_hand(player, dealer)
+    return HandResult(settle_hand(player, dealer), bet)
 
 
 def ask_bet(chips: int) -> int:
@@ -176,8 +203,8 @@ def play_session() -> int:
     while chips > 0:
         print(f"\nChips: {chips}")
         bet = ask_bet(chips)
-        outcome = play_blackjack()
-        chips = apply_result(chips, bet, outcome)
+        result = play_blackjack(chips, bet)
+        chips = apply_result(chips, result.bet, result.outcome)
         print(f"Chips: {chips}")
         if chips <= 0:
             print("You're out of chips. Game over!")
@@ -198,6 +225,7 @@ def main() -> None:
         else:
             print("Thank you for playing!")
             break
+
 
 def run_test() -> None:
     tests = [
