@@ -3,8 +3,8 @@ from war_classes import Card, Deck
 from dataclasses import dataclass
 
 
-TEST_DECK = [Card("10", "♠"), Card("7", "♦"), Card("6", "♥"), Card("10", "♣"), Card("5", "♠")]
-#TEST_DECK: list[Card] | None = None  # None = normal shuffled game
+# TEST_DECK = [Card("10", "♠"), Card("7", "♦"), Card("6", "♥"), Card("10", "♣"), Card("5", "♠")]
+TEST_DECK: list[Card] | None = None  # None = normal shuffled game
 STARTING_CHIPS = 100
 
 
@@ -88,7 +88,7 @@ def player_turn(deck: Deck, player: Hand, can_double: bool) -> bool:
         if offer_double:
             choice = input("Do you want to Hit, Stand, or Double down (h/s/d)? ").strip().lower()
         else:
-            choice = input("Do you want to Hit, or Stand (h/s)? ").strip().lower()
+            choice = input("Do you want to Hit or Stand (h/s)? ").strip().lower()
 
         if choice in ("h", "hit"):
             card = deck.deal()
@@ -100,6 +100,7 @@ def player_turn(deck: Deck, player: Hand, can_double: bool) -> bool:
             card = deck.deal()
             player.add(card)
             print(f"Double down! You drew {card} -> Hand: {player} (Total: {player.total()})")
+            return True
         else:
             if offer_double:
                 print("Please enter 'h', 's', or 'd'.")
